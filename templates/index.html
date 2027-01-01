@@ -103,6 +103,13 @@
         .nav-btn:hover::before { transform: scaleX(1); transform-origin: left; }
         .nav-btn:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,200,200,0.5); }
 
+        /* Shop icon link - icon only on desktop, icon + label in mobile menu */
+        .nav-links a.nav-shop { display: inline-flex; align-items: center; gap: 0.5rem; }
+        .nav-links a.nav-shop .icon { width: 1.35rem; height: 1.35rem; }
+        .nav-links a.nav-shop::after { display: none; }
+        .nav-links a.nav-shop:hover { transform: translateY(-2px); }
+        .nav-shop-label { display: none; }
+
         /* Hamburger toggle - hidden on desktop, shown on mobile */
         .nav-toggle {
             display: none;
@@ -1041,6 +1048,7 @@
             .nav-links.open { transform: translateX(0); }
             .nav-links a { font-size: 1.2rem; }
             .nav-links .nav-btn { font-size: 1rem; padding: 0.9rem 2.4rem; }
+            .nav-shop-label { display: inline; }
 
         }
 
@@ -1068,6 +1076,7 @@
             <a id="nav-products" onclick="scrollToProducts(); closeNav()">Products</a>
             <a id="nav-process" onclick="scrollToProcess(); closeNav()">Process</a>
             <a href="/blog" onclick="closeNav()">Blog</a>
+            <a href="https://shop.caiber.ca/" class="nav-shop" target="_blank" rel="noopener" title="Caiber Shop" aria-label="Caiber Shop (opens in a new tab)" onclick="closeNav()"><span class="icon" data-icon="shopping-bag"></span><span class="nav-shop-label">Shop</span></a>
             <button class="nav-btn" onclick="openModal(); closeNav()">Get Started</button>
         </div>
     </nav>
@@ -1350,6 +1359,7 @@
                     <h4>Company</h4>
                     <a href="#">Contact</a>
                     <a href="/blog">Blog</a>
+                    <a href="https://shop.caiber.ca/" target="_blank" rel="noopener">Shop <span class="icon icon-inline" data-icon="arrow-up-right"></span></a>
                 </div>
             </div>
             <div class="footer-bottom">
